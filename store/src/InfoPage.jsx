@@ -2,6 +2,7 @@ import { useState } from 'react'
 import MusicToggle from './MusicToggle'
 import MenuDrawer from './MenuDrawer'
 import { INFO_PAGES, NAV, EMAIL, WHATSAPP_BASE, WHATSAPP_NUMBER, UPDATED, isSoon } from './content/pages.js'
+import { PORTFOLIO, PORTFOLIO_PAGES } from './portfolio'
 
 // The normal (non-3D) pages: /for-brands, /privacy, /terms. Text lives in src/content/pages.js, which the build also
 // turns into crawlable HTML (scripts/prerender.mjs). No 3D code is loaded here, so these pages are light and fast.
@@ -218,17 +219,19 @@ function ComingSoon() {
     <section className="info-soon">
       <p className="info-soon__tag">Coming soon</p>
       <h1>This page is on its way</h1>
-      <p className="info-lead">We are still designing it and will open it soon. In the meantime, walk through the 3D store, or get in touch.</p>
+      <p className="info-lead">We are still designing it and will open it soon. In the meantime, walk through the 3D store{PORTFOLIO ? '.' : ', or get in touch.'}</p>
       <div className="info-actions">
         <a className="info-btn info-btn--primary" href="/">
           Walk through the 3D store
         </a>
+        {!PORTFOLIO && <>
         <a className="info-btn" href={waHref("Hi! I'd like to know more about a 3D store for my brand on IndianShoes.")} target="_blank" rel="noopener">
           Message us on WhatsApp
         </a>
         <a className="info-btn" href={`mailto:${EMAIL}`}>
           Email us
         </a>
+        </>}
       </div>
     </section>
   )
@@ -251,15 +254,17 @@ export default function InfoPage({ path }) {
         </a>
         <nav className="site-header__actions" aria-label="Main">
           <MusicToggle />
-          <a className="site-header__enquire" href="/contact">
-            <span className="site-header__enquire-long">Get a 3D store</span>
-            <span className="site-header__enquire-short">Get a store</span>
-          </a>
+          {!PORTFOLIO && (
+            <a className="site-header__enquire" href="/contact">
+              <span className="site-header__enquire-long">Get a 3D store</span>
+              <span className="site-header__enquire-short">Get a store</span>
+            </a>
+          )}
           <MenuDrawer path={path} />
         </nav>
       </header>
       <main className="info-main">
-        {isSoon(path) ? (
+        {isSoon(path) || (PORTFOLIO && !PORTFOLIO_PAGES.includes(path)) ? (
           <ComingSoon />
         ) : (
           <>
@@ -280,12 +285,12 @@ export default function InfoPage({ path }) {
           IndianShoes does not sell shoes. Some links are affiliate links: we may earn a commission if you buy through them, at no extra cost to you.
         </p>
         <nav aria-label="Footer">
-          {NAV.flatMap((g) => g.items).filter(([, href]) => !isSoon(href)).map(([label, href]) => (
+          {NAV.flatMap((g) => g.items).filter(([, href]) => !isSoon(href) && (!PORTFOLIO || PORTFOLIO_PAGES.includes(href))).map(([label, href]) => (
             <a key={href} href={href}>
               {label}
             </a>
           ))}
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          {!PORTFOLIO && <a href={`mailto:${EMAIL}`}>{EMAIL}</a>}
         </nav>
         <p className="info-small">© {new Date(UPDATED).getFullYear()} IndianShoes</p>
       </footer>

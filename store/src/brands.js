@@ -458,7 +458,7 @@ export const CTA = {
     qrGrid: '/brands/indianshoes/whatsapp_qr.json', // QR modules, raised on the wall
     qrCaption: 'Scan to chat on WhatsApp',
   },
-  email: 'sales@theindianshoes.com',
+  email: 'support@niksdesign.com',
   colors: { heading: '#1b2a6e', accent: '#1d4fc9', text: '#3a3a38', whatsapp: '#25D366' },
 }
 

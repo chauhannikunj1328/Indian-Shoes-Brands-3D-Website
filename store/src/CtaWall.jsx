@@ -4,11 +4,12 @@ import { useLoader, useThree } from '@react-three/fiber'
 import { Text } from '@react-three/drei'
 import { CTA, CTA_WALL } from './brands'
 import { HaloSign } from './Store'
+import { PORTFOLIO } from './portfolio'
 
 // The enquiry wall at the end of the tour, centred on the Gully-style cream leather wall:
 //   embossed IndianShoes wordmark (raised letters + piping, like the Comet / Gully Labs block logos)
 //   headline + one line of text
-//   [Chat on WhatsApp]  [sales@theindianshoes.com]   side by side
+//   [Chat on WhatsApp]  [support@niksdesign.com]   side by side
 //   embossed WhatsApp QR code (raised modules on a raised white plate) + caption
 // The buttons and the QR are clickable (touch too), so phone visitors, who can't scan their own
 // screen, still reach WhatsApp / email in one tap. Narrow (portrait) screens stack the two buttons.
@@ -146,7 +147,7 @@ function EmbossedQr({ position, size, captionSize }) {
   const cell = size / n
   const margin = cell * 4.5 // a clear quiet zone all round, so the code reads (and scans) cleanly
   const plateW = size + margin * 2
-  const plateH = plateW + captionSize * 2.6
+  const plateH = plateW + captionSize * 1.3 // just enough room under the code for the caption (was 2.6: a big empty band)
   const plate = useSlab(plateW, plateH, 0.2, QR_PLATE_DEPTH, 0.035)
   const modules = useRef()
   useLayoutEffect(() => {
@@ -222,6 +223,23 @@ export default function CtaWall() {
   const wa = { label: CTA.whatsapp.label, fill: c.whatsapp, textColor: '#ffffff', href: CTA.whatsapp.link }
   const em = { label: CTA.email, fill: '#ffffff', outline: c.heading, textColor: c.heading, href: mail }
   const wall = [CTA_WALL.x - 0.02, CTA_WALL.y, CTA_WALL.z]
+
+  // portfolio view (?portfolio, src/portfolio.js): no WhatsApp, email, QR code or offer - just the wordmark and a thank-you line
+  if (PORTFOLIO) {
+    const scale = Math.min(1, (visibleW * 0.9) / (portrait ? 7 : 10))
+    return (
+      <group position={wall} rotation={[0, -Math.PI / 2, 0]} scale={scale}>
+        <Logo position={[0, 1.1, 0]} width={4.6} />
+        {/* one line on wide screens; on phones it wraps to two, so the line under it sits lower */}
+        <Text position={[0, 0.25, 0.01]} fontSize={0.5} lineHeight={1.15} maxWidth={portrait ? 6.6 : 10} textAlign="center" color={c.heading} anchorX="center" anchorY="top" fontWeight={800}>
+          Thanks for walking through
+        </Text>
+        <Text position={[0, portrait ? -1.2 : -0.55, 0.01]} fontSize={0.22} lineHeight={1.45} maxWidth={6.6} textAlign="center" color={c.text} anchorX="center" anchorY="top">
+          IndianShoes, a 3D virtual sneaker store for Indian brands.
+        </Text>
+      </group>
+    )
+  }
 
   if (portrait) {
     // one column, 7 units wide, scaled to fit the screen width

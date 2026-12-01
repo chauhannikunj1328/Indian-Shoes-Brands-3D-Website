@@ -12,3 +12,6 @@ __pycache__/
 assets/models_source/
 assets/models_source_bondstreet/
 assets/models_source_regen/
+
+# private reference prompts from uberdesigner.ai (licensed, never publish)
+reference-prompts/

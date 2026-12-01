@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { NAV, EMAIL, WHATSAPP_BASE, isSoon } from './content/pages.js'
+import { NAV as ALL_NAV, EMAIL, WHATSAPP_BASE, isSoon } from './content/pages.js'
+import { PORTFOLIO, PORTFOLIO_PAGES } from './portfolio'
+
+// portfolio view (?portfolio): only the store pages, and no WhatsApp / email at the foot
+const NAV = PORTFOLIO
+  ? ALL_NAV.map((g) => ({ ...g, items: g.items.filter(([, href]) => PORTFOLIO_PAGES.includes(href)) })).filter((g) => g.items.length)
+  : ALL_NAV
 
 // The menu button at the right end of the header, and the drawer it opens: every page of the site in groups.
 // On phones the "For Brands" link is hidden from the header bar (CSS) and lives here instead.
@@ -80,14 +86,14 @@ export default function MenuDrawer({ path = '/' }) {
               </div>
             ))}
           </nav>
-          <div className="menu-drawer__foot">
+          {!PORTFOLIO && <div className="menu-drawer__foot">
             <a className="info-btn info-btn--primary" href={`${WHATSAPP_BASE}?text=${encodeURIComponent("Hi! I'd like to know more about a 3D store for my brand on IndianShoes.")}`} target="_blank" rel="noopener">
               Message us on WhatsApp
             </a>
             <a className="menu-drawer__mail" href={`mailto:${EMAIL}`}>
               {EMAIL}
             </a>
-          </div>
+          </div>}
         </aside>
       </div>,
       document.body,

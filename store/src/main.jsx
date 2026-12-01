@@ -2,6 +2,7 @@ import { Component, StrictMode, Suspense, lazy, useEffect, useRef, useState } fr
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import { INFO_PAGES, isSoon } from './content/pages.js'
+import { PORTFOLIO } from './portfolio'
 
 // /for-brands, /privacy and /terms are normal light pages; every other address is the 3D store.
 // Each is its own chunk, so the info pages never download the 3D code.
@@ -116,9 +117,11 @@ class Safety extends Component {
           <button type="button" onClick={() => window.location.reload()} style={{ padding: '12px 22px', borderRadius: 999, border: 0, background: '#111', color: '#fff', fontWeight: 600, fontSize: 15 }}>
             Reload
           </button>
-          <p style={{ marginTop: 16 }}>
-            <a href="/for-brands">For brands</a>
-          </p>
+          {!PORTFOLIO && (
+            <p style={{ marginTop: 16 }}>
+              <a href="/for-brands">For brands</a>
+            </p>
+          )}
         </div>
       </div>
     )
